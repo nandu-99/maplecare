@@ -6,6 +6,37 @@ The Next.js service hosts the pages and API. PostgreSQL stores the current hando
 
 Coverage, briefing readiness, and attendance are separate. Readiness requires an assigned caregiver, an acknowledgment of the current published briefing for that assignment, and resolution of any blocking question. The server checks the assignment and briefing again when it receives a response.
 
+## System overview
+
+```mermaid
+flowchart LR
+    subgraph Client["Browser"]
+        Office["Office workspace"]
+        Caregiver["Caregiver workspace"]
+        Local[("IndexedDB<br/>Pending acknowledgment")]
+        Demo["Public guided demo<br/>In-page state"]
+        Caregiver --- Local
+    end
+
+    subgraph Web["Next.js web service"]
+        App["Pages and authenticated API"]
+        Rules["Handoff rules and reports"]
+        Assistant["Briefing suggestions"]
+        App --> Rules
+        App --> Assistant
+    end
+
+    DB[("PostgreSQL<br/>Sessions, visits, versions,<br/>activity, jobs and issues")]
+    Provider["OpenAI<br/>Optional demo adapter"]
+
+    Office --> App
+    Caregiver --> App
+    App -->|"Serves the demo"| Demo
+    Rules <-->|"Drizzle transactions and due jobs"| DB
+    App -->|"Sessions and roles"| DB
+    Assistant -.->|"Approved fictional notes"| Provider
+```
+
 ## Offline acknowledgment after a briefing update
 
 The saved response carries both the assignment ID and the briefing version ID. When it arrives after a new version is published, the server records why it was rejected and the caregiver is prompted to acknowledge the latest version.
@@ -101,3 +132,29 @@ sequenceDiagram
 ```
 
 [Job processing](../src/server/handoff-jobs.ts) · [Simulator API](../src/app/api/simulator/%5Bid%5D/route.ts)
+
+## Deployment
+
+The hosted demo uses Vercel for the Next.js app and Neon for PostgreSQL. Set `DATABASE_URL` to Neon's pooled URL in Vercel and use the direct URL when running migrations and the seeds against the same database.
+
+Set `BETTER_AUTH_URL` to the public HTTPS origin and generate a stable `BETTER_AUTH_SECRET`. Use the original seed password as `DEMO_PASSWORD`. Enable `ENABLE_DEMO_LOGIN` only on a fictional demo deployment because the sign-in picker exposes that password. Set `ENABLE_SIMULATOR=true` for the office simulator. The default briefing assistant uses fixtures. The optional OpenAI adapter uses approved fictional notes. [Environment template](../.env.example)
+
+Docker Compose provides PostgreSQL 16 for local development at `127.0.0.1:5439` and keeps data in a named volume across restarts. The app runs with pnpm. An existing PostgreSQL server can be used by setting `DATABASE_URL` and skipping Compose.
+
+## Verification
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+Set `DATABASE_TEST_URL` to a migrated disposable database for the PostgreSQL integration tests. Run the browser suite on a separate database initialized with the base seed. These tests change Eleanor’s visit. Enable the simulator and demo login in both the app and Playwright environments to exercise those paths.
+
+```sh
+pnpm exec playwright install chromium
+PLAYWRIGHT_BASE_URL=http://localhost:3000 DEMO_PASSWORD='<test seed password>' pnpm test:e2e
+```
+
+Run `pnpm eval:briefing` for the eight held-out fictional cases. In that fixture run, validation reduced unsupported suggestions from **4 to 0** and improved correct review flags from **11/12 to 12/12**. Expected details missed rose from **2 to 3** when unverifiable citations were withheld.
