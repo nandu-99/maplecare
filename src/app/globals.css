@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-canvas: #f9f8f6;
+  --color-surface: #ffffff;
+  --color-ink: #111111;
+  --color-muted: #666666;
+  --color-charcoal: #1d2020;
+  --color-line: #e5e5e5;
+  --color-brand: #d95f0e;
+  --color-primary: #b84f0a;
+  --color-attention: #fff3e8;
+  --color-attention-foreground: #85450e;
+  --color-ready: #e8f5ed;
+  --color-ready-foreground: #176348;
+}

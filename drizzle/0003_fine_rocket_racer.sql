@@ -1,0 +1,1 @@
+ALTER TABLE "visit" ADD COLUMN "timing_revision" integer DEFAULT 0 NOT NULL;
