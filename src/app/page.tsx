@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { CalendarBlankIcon } from "@phosphor-icons/react/dist/ssr/CalendarBlank";
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr/CheckCircle";
 import { NotePencilIcon } from "@phosphor-icons/react/dist/ssr/NotePencil";
+import { GitHubLink } from "@/ui/github-link";
 import { LandingAuditTrail } from "@/ui/landing-audit-trail";
 import { LandingChapters } from "@/ui/landing-chapters";
 import { LandingFooter } from "@/ui/landing-footer";
@@ -45,6 +46,7 @@ export default function HomePage() {
           </nav>
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <GitHubLink />
           <Link href="/office/visits" className="rounded-md border border-line px-3 py-1.5 text-sm font-semibold whitespace-nowrap hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Sign in</Link>
           <TryDemo className="hidden sm:inline-flex" />
         </div>

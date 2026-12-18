@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpIcon } from "@phosphor-icons/react/dist/ssr/ArrowUp";
+import { GitHubLink } from "./github-link";
 import { VisitLogo, VisitMark } from "./visit-logo";
 
 const groups = [
@@ -26,6 +27,7 @@ export function LandingFooter() {
         <div className="col-span-2 md:col-span-1">
           <Link href="#top" className="inline-flex items-center gap-2 text-[15px]"><VisitLogo /></Link>
           <p className="mt-3 text-sm text-muted">First-visit handoffs for home care.</p>
+          <div className="mt-1.5"><GitHubLink showLabel /></div>
         </div>
         {groups.map(({ title, links }) => <nav key={title} aria-label={title}>
           <h2 className="text-sm font-semibold">{title}</h2>
