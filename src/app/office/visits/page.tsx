@@ -8,6 +8,7 @@ import { signedInUser } from "@/server/request";
 import { getVisit, listAgencies, listVisits, WorkflowError } from "@/server/workflow";
 import { BriefingEditor } from "@/ui/briefing-editor";
 import { CaregiverVisitContent } from "@/ui/caregiver-visit-content";
+import { DashboardTour } from "@/ui/dashboard-tour";
 import { OfficeVisitPanel } from "@/ui/office-visit-panel";
 import { OfficeShell } from "@/ui/office-shell";
 import { ReadinessMark } from "@/ui/readiness-mark";
@@ -64,13 +65,16 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
     <RefreshVisibleQueue />
     <OfficeShell agency={agency} userName={person.name} page="visits">
       <main id="workspace-main" tabIndex={-1} className="mx-auto flex min-h-0 w-full max-w-[1480px] min-w-0 flex-col overflow-y-auto overscroll-contain px-4 py-4 sm:px-7 sm:py-6 lg:px-8">
-        <header className="mb-4 shrink-0">
-          <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{agency?.role === "caregiver" ? "Your first visits" : "First visits"}</h1>
-          {agency && <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{agency.role === "caregiver"
-            ? "Open a visit to read its briefing and check the arrival instructions."
-            : "See who’s assigned and which visits need attention. Open a visit to review its handoff."}</p>}
+        <header className="mb-4 flex shrink-0 flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{agency?.role === "caregiver" ? "Your first visits" : "First visits"}</h1>
+            {agency && <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{agency.role === "caregiver"
+              ? "Open a visit to read its briefing and check the arrival instructions."
+              : "See who’s assigned and which visits need attention. Open a visit to review its handoff."}</p>}
+          </div>
+          {agency && <DashboardTour role={agency.role} />}
         </header>
-        {agency && agency.role !== "caregiver" && <nav aria-label="Filter by visit status" className="mb-4 grid shrink-0 grid-cols-3 gap-2 sm:gap-3">
+        {agency && agency.role !== "caregiver" && <nav id="visit-readiness-summary" aria-label="Filter by visit status" className="mb-4 grid shrink-0 grid-cols-3 gap-2 sm:gap-3">
           {summary.map(({ label, key, count, icon: Icon, tone }) => {
             const target = new URLSearchParams(query);
             if (key === "all") target.delete("status");
@@ -87,7 +91,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
         </nav>}
         {!agency ? <p className="rounded-xl border border-line bg-surface p-6 text-muted">Your account is awaiting an agency membership.</p> :
           <section aria-label="Visit queue" className="flex min-h-36 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-line bg-surface">
-              <form key={queueHref} action="/office/visits" className="flex shrink-0 flex-wrap items-end gap-2 border-b border-line p-3 sm:gap-3 sm:p-4">
+              <form id="visit-filters" key={queueHref} action="/office/visits" className="flex shrink-0 flex-wrap items-end gap-2 border-b border-line p-3 sm:gap-3 sm:p-4">
                 {agencies.length > 1
                   ? <WorkspaceSelect label="Agency" name="agency" value={agency.id} className="min-w-32 flex-1"
                       items={agencies.map((item) => ({ value: item.id, label: item.name }))} />
@@ -100,7 +104,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
                 {(requested.date || status !== "all") && <Link className={`${outlineButton} border-transparent text-muted`} href={`/office/visits?agency=${agency.id}`}>Clear</Link>}
               </form>
               <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
-              {visible.length === 0 ? <div className="grid justify-items-center gap-2 px-6 py-15 text-center">
+              {visible.length === 0 ? <div id="visit-empty-state" className="grid justify-items-center gap-2 px-6 py-15 text-center">
                 <CalendarBlankIcon size={30} className="text-muted" aria-hidden />
                 <h2 className="font-semibold">No visits to show</h2>
                 <p className="text-sm text-muted">{rows.length ? "Try a different date or readiness filter." : "First visits for this agency will appear here."}</p>
@@ -117,7 +121,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
                 <tbody className="divide-y divide-line">
                   {visible.map((row) => {
                     const href = `${queueHref}&visit=${row.id}`;
-                    return <tr className={`relative ${active?.visit.id === row.id ? "bg-attention/70" : "hover:bg-canvas"}`} key={row.id}>
+                    return <tr data-tour-visit className={`relative ${active?.visit.id === row.id ? "bg-attention/70" : "hover:bg-canvas"}`} key={row.id}>
                       <td className="px-4 py-3.5">
                         <Link id={`open-visit-${row.id}`} scroll={false} aria-haspopup="dialog" aria-current={active?.visit.id === row.id ? "true" : undefined}
                           className="rounded font-semibold underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:outline-2 focus-visible:outline-primary" href={href}>{row.clientName}</Link>

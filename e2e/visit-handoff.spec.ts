@@ -29,6 +29,17 @@ test("office and caregiver complete a handoff after a stale offline acknowledgme
   const caregiver = await caregiverContext.newPage();
   try {
     await signIn(office, "pat");
+    await office.getByRole("button", { name: "Take a tour" }).click();
+    const tour = office.locator(".driver-popover");
+    await expect(tour).toContainText("Step 1 of 4");
+    await tour.getByRole("button", { name: "Next" }).click();
+    await expect(tour).toContainText("See what needs attention");
+    await tour.getByRole("button", { name: "Next" }).click();
+    await expect(tour).toContainText("Narrow the queue");
+    await tour.getByRole("button", { name: "Next" }).click();
+    await expect(tour).toContainText("Open a visit");
+    await tour.getByRole("button", { name: "Done" }).click();
+    await expect(tour).toBeHidden();
     await expect(office.getByRole("cell", { name: "Briefing pending", exact: true })).toBeVisible();
     await office.getByRole("combobox", { name: "Readiness" }).click();
     await office.getByRole("option", { name: "Ready", exact: true }).click();
@@ -39,6 +50,11 @@ test("office and caregiver complete a handoff after a stale offline acknowledgme
     await expect(office.getByRole("dialog", { name: "Eleanor P." })).toBeVisible();
 
     await signIn(caregiver, "maya");
+    await caregiver.getByRole("button", { name: "Take a tour" }).click();
+    const caregiverTour = caregiver.locator(".driver-popover");
+    await expect(caregiverTour).toContainText("Step 1 of 3");
+    await caregiver.keyboard.press("Escape");
+    await expect(caregiverTour).toBeHidden();
     await caregiver.getByRole("link", { name: "Eleanor P.", exact: true }).click();
     await expect(caregiver).toHaveURL((url) => url.pathname === "/office/visits" && url.searchParams.get("visit") === visitId);
     const caregiverDrawer = caregiver.getByRole("dialog", { name: "Eleanor P." });

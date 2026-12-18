@@ -7,7 +7,7 @@ The project ships with fictional data, a public walkthrough, and separate office
 | Experience | Path | What to try |
 | --- | --- | --- |
 | Guided demo | `/demo` | Save an acknowledgment offline, publish a revised briefing, and see the earlier response get rejected. |
-| Office workspace | `/office/visits` | Filter the queue, assign coverage, publish briefings, answer caregiver questions, and review follow-up. |
+| Office workspace | `/office/visits` | Select **Take a tour** for a walkthrough of the queue, filters, and visit details. |
 | Caregiver workspace | `/office/visits` | Read assigned briefings, see what changed, and acknowledge the current version. |
 
 ## System architecture

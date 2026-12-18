@@ -37,7 +37,7 @@ export function OfficeShell({ agency, userName, page, children }: {
         </p>
       </div>
 
-      <nav aria-label="Workspace" className="flex flex-wrap gap-1 px-3 pb-3 sm:px-5 lg:block lg:space-y-1 lg:px-3 lg:pb-0">
+      <nav id="workspace-navigation" aria-label="Workspace" className="flex flex-wrap gap-1 px-3 pb-3 sm:px-5 lg:block lg:space-y-1 lg:px-3 lg:pb-0">
         {navigation.map(({ path, label, icon: Icon }) => <Link key={path} href={`/office/${path}${query}`}
           aria-current={page === path ? "page" : undefined}
           className={`flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary lg:gap-2.5 lg:focus-visible:outline-[#f4ba91] ${page === path

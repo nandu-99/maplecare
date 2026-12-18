@@ -118,4 +118,6 @@ test("public sandbox runs independently and resets after rejecting a stale ackno
   await page.getByRole("button", { name: "Reset scenario" }).click();
   await expect(page.getByRole("heading", { name: "Step 1 of 6" })).toBeVisible();
   await expect(page.getByRole("status")).toContainText("Scenario reset. Assign Jordan to begin.");
+  await page.getByRole("link", { name: "Open dashboard" }).click();
+  await expect(page.getByRole("heading", { name: "Sign in", exact: true })).toBeVisible();
 });

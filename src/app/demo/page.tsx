@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { DemoSandbox } from "@/ui/demo-sandbox";
 import { VisitLogo } from "@/ui/visit-logo";
 
@@ -7,9 +7,9 @@ export default function DemoPage() {
   return <>
     <header className="border-b border-[#e9ded3] bg-white">
       <div className="mx-auto flex min-h-[62px] max-w-[1176px] items-center justify-between gap-3 px-4 sm:px-7 lg:px-9">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm sm:text-base"><VisitLogo /></Link>
-        <Link href="/" className="inline-flex shrink-0 items-center gap-1.5 rounded-sm text-xs font-medium text-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:text-sm">
-          <ArrowLeftIcon size={14} aria-hidden /> Back to home
+        <Link href="/" className="inline-flex min-w-0 items-center gap-2 text-sm sm:text-base"><VisitLogo /></Link>
+        <Link href="/office/visits" className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-white transition-colors hover:bg-[#984108] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:text-sm">
+          Open dashboard <ArrowRightIcon size={14} aria-hidden />
         </Link>
       </div>
     </header>
