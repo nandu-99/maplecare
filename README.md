@@ -2,13 +2,15 @@
 
 A coordination workspace for home-care agencies. The office can see who’s covering a first visit, whether that caregiver has acknowledged the **current** briefing, and whether the visit has started.
 
+**[Live app](https://maplecare-delta.vercel.app/)** · [Guided demo](https://maplecare-delta.vercel.app/demo) · [Sign in](https://maplecare-delta.vercel.app/sign-in)
+
 The project ships with fictional data, a public walkthrough, and separate office and caregiver views. The walkthrough runs without an account. The signed-in workspace uses PostgreSQL and keeps changes between sessions.
 
-| Experience | Path | What to try |
-| --- | --- | --- |
-| Guided demo | `/demo` | Save an acknowledgment offline, publish a revised briefing, and see the earlier response get rejected. |
-| Office workspace | `/office/visits` | Select **Take a tour** for a walkthrough of the queue, filters, and visit details. |
-| Caregiver workspace | `/office/visits` | Read assigned briefings, see what changed, and acknowledge the current version. |
+| Experience | What to try |
+| --- | --- |
+| [Public walkthrough](https://maplecare-delta.vercel.app/demo) | Save an acknowledgment offline, publish a revised briefing, and see the earlier response get rejected. |
+| [Office workspace](https://maplecare-delta.vercel.app/office/visits) | Choose **Pat** under **Demo credentials**, then select **Take a tour** for a walkthrough of the queue, filters, and visit details. |
+| [Caregiver workspace](https://maplecare-delta.vercel.app/sign-in) | Sign in as **Maya** or **Jordan** in a separate browser profile. Open an assigned visit to read and acknowledge the current briefing. |
 
 ## System architecture
 
